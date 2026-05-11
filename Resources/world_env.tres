@@ -1,0 +1,14 @@
+[gd_resource type="Environment" load_steps=0 format=3 uid="uid://dvpht6utdee38"]
+
+[resource]
+background_mode = 1
+background_color = Color(0.04071282, 0.5614622, 0.7116599, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.6333342, 0.26290783, 0.29572433, 1)
+ambient_light_energy = 0.77
+tonemap_mode = 2
+tonemap_white = 2.3
+fog_enabled = true
+fog_light_color = Color(0.00014501796, 0.36242568, 0.5303432, 1)
+fog_height = 0.15
+fog_height_density = 0.3846

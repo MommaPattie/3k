@@ -1,0 +1,41 @@
+[gd_scene load_steps=4 format=3 uid="uid://xl63a7pixehb"]
+
+[ext_resource type="FontFile" uid="uid://cyxhh7ddkn62q" path="res://Assets/fonts/Montserrat-Medium.ttf" id="1_rudl7"]
+[ext_resource type="Script" uid="uid://y1cv68uhtk0r" path="res://UI/Settings/SettingsSlider/setting_slider.gd" id="1_ybgem"]
+
+[sub_resource type="Theme" id="Theme_ybgem"]
+default_font = ExtResource("1_rudl7")
+default_font_size = 32
+
+[node name="SettingSlider" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ybgem")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = SubResource("Theme_ybgem")
+text = "<Setting Name>"
+horizontal_alignment = 1
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer"]
+layout_mode = 2
+min_value = 0.1
+max_value = 2.0
+step = 0.02
+value = 1.0
+
+[connection signal="value_changed" from="VBoxContainer/HSlider" to="." method="_on_h_slider_value_changed"]

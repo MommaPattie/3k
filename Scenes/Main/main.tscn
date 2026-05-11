@@ -1,0 +1,53 @@
+[gd_scene load_steps=7 format=3 uid="uid://cu3e8qjbdtfh"]
+
+[ext_resource type="PackedScene" uid="uid://biwk7xl2dj3ok" path="res://Objects/Player/player.tscn" id="1_1r6ip"]
+[ext_resource type="Texture2D" uid="uid://vwqhyuri5xo0" path="res://Assets/checkboard.png" id="1_5yls4"]
+[ext_resource type="PackedScene" uid="uid://ch36mkygdri0t" path="res://UI/Settings/SettingsWindow/SettingsWindow.tscn" id="2_lixft"]
+[ext_resource type="Environment" path="res://Resources/world_env.tres" id="4_p6jpk"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2a143"]
+albedo_color = Color(0.76410073, 0.46472204, 0.12364752, 1)
+albedo_texture = ExtResource("1_5yls4")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5yls4"]
+albedo_color = Color(0.6177, 0.39498425, 0.101852976, 0.47058824)
+albedo_texture = ExtResource("1_5yls4")
+
+[node name="Main" type="Node3D"]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(12.678681, 0, 0, 0, 1, 0, 0, 0, 11.040842, -16.783157, 0, -34.155922)
+material_override = SubResource("StandardMaterial3D_2a143")
+use_collision = true
+size = Vector3(7.2001953, 1, 9.731873)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="."]
+transform = Transform3D(12.678681, 0, 0, 0, -4.371139e-08, -11.040842, 0, 0.99999994, -4.826105e-07, -18.192425, 14.63956, 20.000214)
+material_override = SubResource("StandardMaterial3D_5yls4")
+use_collision = true
+size = Vector3(7.2001953, 1, 2.6684265)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="."]
+transform = Transform3D(12.678681, 0, 0, 0, -4.371139e-08, -11.040842, 0, 0.99999994, -4.826105e-07, -18.192425, 14.63956, -88.16278)
+material_override = SubResource("StandardMaterial3D_5yls4")
+use_collision = true
+size = Vector3(7.2001953, 1, 2.6684265)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="."]
+transform = Transform3D(-5.5420276e-07, 0.99999994, -4.826105e-07, 0, -4.371139e-08, -11.040842, -12.678681, -4.3711385e-08, -1.8129375e-14, -63.24437, 14.63956, -34.210087)
+material_override = SubResource("StandardMaterial3D_5yls4")
+use_collision = true
+size = Vector3(8.502197, 1, 2.6684265)
+
+[node name="CharacterBody3D" parent="." instance=ExtResource("1_1r6ip")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3176728, 0)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.20063336, 0.9796664, 0, -0.9796664, 0.20063336, 0, 5.216073, 0)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="SettingsWindow" parent="CanvasLayer" instance=ExtResource("2_lixft")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("4_p6jpk")

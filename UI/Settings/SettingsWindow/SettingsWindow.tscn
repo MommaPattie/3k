@@ -1,0 +1,53 @@
+[gd_scene load_steps=3 format=3 uid="uid://ch36mkygdri0t"]
+
+[ext_resource type="Script" uid="uid://dorvm1mm705ci" path="res://UI/Settings/SettingsWindow/settings_window.gd" id="1_q1qll"]
+[ext_resource type="PackedScene" uid="uid://xl63a7pixehb" path="res://UI/Settings/SettingsSlider/setting_slider.tscn" id="2_vt2r2"]
+
+[node name="SettingsWindow" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1_q1qll")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.57, 0.57, 0.57, 0.33333334)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect"]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="ColorRect/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 45
+
+[node name="SettingSlider" parent="ColorRect/VBoxContainer" instance=ExtResource("2_vt2r2")]
+layout_mode = 2
+setting_name = "Mouse Sens."
+
+[node name="CloseButton" type="Button" parent="."]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -30.0
+offset_bottom = 30.0
+grow_horizontal = 0
+text = "X"
+
+[connection signal="pressed" from="CloseButton" to="." method="_on_close_button_pressed"]
