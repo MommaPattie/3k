@@ -1,0 +1,30 @@
+[gd_scene load_steps=6 format=3 uid="uid://c3atxeglq4dmb"]
+
+[ext_resource type="Texture2D" uid="uid://c7a0qqlnlh4pv" path="res://Assets/Textures/balldimpled.png" id="1_i11on"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_bxyyo"]
+friction = 0.8
+rough = true
+bounce = 0.7
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_bxyyo"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1cii0"]
+albedo_texture = ExtResource("1_i11on")
+uv1_triplanar_sharpness = 1.1487001
+uv1_world_triplanar = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_bxyyo"]
+
+[node name="Ball" type="RigidBody3D"]
+mass = 0.62
+physics_material_override = SubResource("PhysicsMaterial_bxyyo")
+linear_damp = 0.1
+angular_damp = 0.5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_bxyyo")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_1cii0")
+mesh = SubResource("SphereMesh_bxyyo")
